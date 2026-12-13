@@ -22,28 +22,29 @@ export default function Settings() {
     <div>
       <div className="page-header">
         <h1>Settings</h1>
-        <p>Librarian account details and session controls.</p>
+        <p>Librarian account details and session controls</p>
       </div>
 
       <div className="card" style={{ maxWidth: '520px' }}>
-        <h2>Signed-In Librarian</h2>
-        <p style={{ marginBottom: '1rem' }}>
+        <h2>Signed-in librarian</h2>
+        <p style={{ marginBottom: '16px' }}>
           Only authorized librarian accounts created in Firebase Authentication can access
           this system.
         </p>
 
         {error && (
-          <div className="alert-error" role="alert" style={{ marginBottom: '1rem' }}>
+          <div className="alert-error" role="alert" style={{ marginBottom: '16px' }}>
             {error}
           </div>
         )}
 
-        <div style={{ marginBottom: '1.25rem', fontSize: '0.925rem' }}>
+        <div style={{ marginBottom: '20px', fontSize: '14px' }}>
           <div>
-            <strong>Email:</strong> {user?.email || 'Unknown'}
+            <span style={{ color: 'var(--text-secondary)' }}>Email: </span>
+            <span>{user?.email || 'Unknown'}</span>
           </div>
-          <div style={{ color: 'var(--text-muted)', fontSize: '0.825rem', marginTop: '0.25rem' }}>
-            <strong>User ID:</strong> {user?.uid || '—'}
+          <div className="mono" style={{ color: 'var(--text-muted)', fontSize: '12px', marginTop: '4px' }}>
+            UID: {user?.uid || '—'}
           </div>
         </div>
 
@@ -53,8 +54,8 @@ export default function Settings() {
           onClick={handleLogout}
           disabled={signingOut}
         >
-          <LogOut size={16} />
-          <span>{signingOut ? 'Signing out...' : 'Sign Out'}</span>
+          <LogOut size={16} strokeWidth={1.5} />
+          <span>{signingOut ? 'Signing out…' : 'Sign out'}</span>
         </button>
       </div>
     </div>

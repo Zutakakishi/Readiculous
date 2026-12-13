@@ -16,7 +16,7 @@ import { useAuth } from '../../hooks/useAuth';
 const navItems = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/books', label: 'Books', icon: Library },
-  { to: '/borrow', label: 'Borrow a Book', icon: BookPlus },
+  { to: '/borrow', label: 'Borrow a book', icon: BookPlus },
   { to: '/transactions', label: 'Transactions', icon: ArrowLeftRight },
   { to: '/settings', label: 'Settings', icon: Settings },
 ];
@@ -35,9 +35,9 @@ export default function AppLayout() {
   return (
     <div className="app-shell">
       <header className="mobile-header">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-          <span className="brand-icon">
-            <BookOpen size={18} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <span className="brand-mark">
+            <BookOpen size={16} strokeWidth={1.5} />
           </span>
           <span className="brand-title">School Library</span>
         </div>
@@ -47,18 +47,18 @@ export default function AppLayout() {
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
         >
-          {menuOpen ? <X size={20} /> : <Menu size={20} />}
+          {menuOpen ? <X size={16} strokeWidth={1.5} /> : <Menu size={16} strokeWidth={1.5} />}
         </button>
       </header>
 
       <aside className={`sidebar ${menuOpen ? 'open' : ''}`}>
         <div className="brand">
-          <span className="brand-icon">
-            <BookOpen size={20} />
+          <span className="brand-mark">
+            <BookOpen size={16} strokeWidth={1.5} />
           </span>
           <div>
             <div className="brand-title">School Library</div>
-            <div className="brand-subtitle">Management System</div>
+            <div className="brand-subtitle">Catalog &amp; circulation</div>
           </div>
         </div>
 
@@ -73,7 +73,7 @@ export default function AppLayout() {
                 `nav-link ${isActive ? 'active' : ''}`
               }
             >
-              <Icon size={18} />
+              <Icon size={16} strokeWidth={1.5} />
               <span>{label}</span>
             </NavLink>
           ))}
@@ -87,8 +87,8 @@ export default function AppLayout() {
             style={{ width: '100%', background: 'transparent', border: 'none' }}
             onClick={handleLogout}
           >
-            <LogOut size={18} />
-            <span>Sign Out</span>
+            <LogOut size={16} strokeWidth={1.5} />
+            <span>Sign out</span>
           </button>
         </div>
       </aside>

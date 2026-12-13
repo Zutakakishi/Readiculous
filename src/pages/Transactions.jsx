@@ -99,49 +99,49 @@ export default function Transactions() {
       <div className="page-header page-header-row">
         <div>
           <h1>Transactions</h1>
-          <p>Track active loans, process returns, and monitor overdue books.</p>
+          <p>Active loans, returns, and overdue tracking</p>
         </div>
         <Link to="/borrow" className="btn btn-primary">
-          <Plus size={18} />
-          <span>Borrow a Book</span>
+          <Plus size={16} strokeWidth={1.5} />
+          <span>Borrow a book</span>
         </Link>
       </div>
 
       {error && (
-        <div className="alert-error" role="alert" style={{ marginBottom: '1rem' }}>
+        <div className="alert-error" role="alert" style={{ marginBottom: '16px' }}>
           {error}
         </div>
       )}
 
       {actionMessage && (
-        <div className="alert-success" role="status" style={{ marginBottom: '1rem' }}>
+        <div className="alert-success" role="status" style={{ marginBottom: '16px' }}>
           {actionMessage}
         </div>
       )}
 
-      <div className="card" style={{ marginBottom: '1rem' }}>
+      <div className="card" style={{ marginBottom: '16px', padding: '16px' }}>
         <div className="filter-bar" style={{ gridTemplateColumns: '2fr minmax(180px, 1fr)' }}>
           <div className="search-field">
-            <Search size={16} className="search-icon" />
+            <Search size={16} strokeWidth={1.5} className="search-icon" />
             <input
               type="search"
               className="form-input search-input"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by borrower, student number, or book title..."
+              placeholder="Search borrower, ID, or title"
               aria-label="Search transactions"
             />
           </div>
 
           <select
-            className="form-input filter-select"
+            className="form-input"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
             aria-label="Filter by transaction status"
           >
-            <option value="all">All Transactions</option>
-            <option value="active">Active Loans</option>
-            <option value="overdue">Overdue Only</option>
+            <option value="all">All transactions</option>
+            <option value="active">Active loans</option>
+            <option value="overdue">Overdue only</option>
             <option value="returned">Returned</option>
           </select>
         </div>
@@ -149,11 +149,11 @@ export default function Transactions() {
 
       <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
         {loading ? (
-          <div className="empty-state">Loading transactions...</div>
+          <div className="empty-state">Loading transactions…</div>
         ) : filteredLoans.length === 0 ? (
           <div className="empty-state">
             {loans.length === 0
-              ? 'No borrowing transactions yet. Click "Borrow a Book" to record a checkout.'
+              ? 'No borrowing transactions yet. Select "Borrow a book" to record a checkout.'
               : 'No transactions match your current search or filter.'}
           </div>
         ) : (
@@ -164,7 +164,7 @@ export default function Transactions() {
                   <th>Borrower</th>
                   <th>Book</th>
                   <th>Checkout</th>
-                  <th>Due Date</th>
+                  <th>Due date</th>
                   <th>Returned</th>
                   <th>Status</th>
                   <th style={{ textAlign: 'right' }}>Action</th>
@@ -180,8 +180,8 @@ export default function Transactions() {
                       <td>
                         <div className="cell-title">{loan.borrower_name}</div>
                         {loan.student_number && (
-                          <div className="cell-subtitle">
-                            ID: {loan.student_number}
+                          <div className="cell-subtitle mono">
+                            {loan.student_number}
                           </div>
                         )}
                       </td>
@@ -191,9 +191,9 @@ export default function Transactions() {
                           <div className="cell-subtitle">{loan.book_author}</div>
                         )}
                       </td>
-                      <td>{loan.checked_out_at || '—'}</td>
-                      <td>{loan.due_at || '—'}</td>
-                      <td>{loan.returned_at || '—'}</td>
+                      <td className="mono">{loan.checked_out_at || '—'}</td>
+                      <td className="mono">{loan.due_at || '—'}</td>
+                      <td className="mono">{loan.returned_at || '—'}</td>
                       <td>
                         {isReturned ? (
                           <span className="pill pill-success">Returned</span>
@@ -213,9 +213,9 @@ export default function Transactions() {
                             onClick={() => handleReturn(loan)}
                             disabled={returningId === loan.id}
                           >
-                            <CheckCircle2 size={14} />
+                            <CheckCircle2 size={16} strokeWidth={1.5} />
                             <span>
-                              {returningId === loan.id ? 'Returning...' : 'Mark Returned'}
+                              {returningId === loan.id ? 'Returning…' : 'Mark returned'}
                             </span>
                           </button>
                         )}

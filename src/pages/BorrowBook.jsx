@@ -100,7 +100,6 @@ export default function BorrowBook() {
         `Checkout recorded for ${borrowerName.trim()} (${borrowedTitle}).`
       );
 
-      // Refresh book inventory locally and reset borrower fields
       const refreshed = await listBooks();
       setBooks(refreshed.filter((item) => !item.is_archived));
       setBorrowerName('');
@@ -116,76 +115,76 @@ export default function BorrowBook() {
   return (
     <div>
       <div className="page-header">
-        <h1>Borrow a Book</h1>
-        <p>Record a new student checkout and set a due date.</p>
+        <h1>Borrow a book</h1>
+        <p>Record a student checkout and set the return due date</p>
       </div>
 
       {loadError && (
-        <div className="alert-error" role="alert" style={{ marginBottom: '1rem' }}>
+        <div className="alert-error" role="alert" style={{ marginBottom: '16px' }}>
           {loadError}
         </div>
       )}
 
       {submitError && (
-        <div className="alert-error" role="alert" style={{ marginBottom: '1rem' }}>
+        <div className="alert-error" role="alert" style={{ marginBottom: '16px' }}>
           {submitError}
         </div>
       )}
 
       {successMessage && (
-        <div className="alert-success" role="status" style={{ marginBottom: '1rem' }}>
+        <div className="alert-success" role="status" style={{ marginBottom: '16px' }}>
           {successMessage}{' '}
-          <Link to="/transactions" style={{ textDecoration: 'underline', fontWeight: 600 }}>
-            View Transactions
+          <Link to="/transactions" style={{ textDecoration: 'underline', fontWeight: 500 }}>
+            View transactions
           </Link>
         </div>
       )}
 
       <div className="card" style={{ maxWidth: '720px' }}>
         {loadingBooks ? (
-          <p>Loading available books...</p>
+          <p>Loading available books…</p>
         ) : books.length === 0 ? (
           <div>
-            <p style={{ marginBottom: '1rem' }}>
+            <p style={{ marginBottom: '16px' }}>
               There are no active books in the catalog yet.
             </p>
             <Link to="/books/new" className="btn btn-primary">
-              Add a Book First
+              Add a book first
             </Link>
           </div>
         ) : (
           <form className="form-stack" onSubmit={handleSubmit} noValidate>
             <div className="form-grid">
               <div className="form-group">
-                <label htmlFor="borrower-name">Borrower Name *</label>
+                <label htmlFor="borrower-name">Borrower name *</label>
                 <input
                   id="borrower-name"
                   type="text"
                   className="form-input"
                   value={borrowerName}
                   onChange={(e) => setBorrowerName(e.target.value)}
-                  placeholder="e.g., Maria Santos"
+                  placeholder="Maria Santos"
                   disabled={submitting}
                   required
                 />
               </div>
 
               <div className="form-group">
-                <label htmlFor="student-number">Student Number (Optional)</label>
+                <label htmlFor="student-number">Student number (optional)</label>
                 <input
                   id="student-number"
                   type="text"
-                  className="form-input"
+                  className="form-input mono"
                   value={studentNumber}
                   onChange={(e) => setStudentNumber(e.target.value)}
-                  placeholder="e.g., 2026-0142"
+                  placeholder="2026-0142"
                   disabled={submitting}
                 />
               </div>
             </div>
 
             <div className="form-group">
-              <label htmlFor="book-select">Select Book *</label>
+              <label htmlFor="book-select">Select book *</label>
               <select
                 id="book-select"
                 className="form-input"
@@ -196,8 +195,8 @@ export default function BorrowBook() {
               >
                 <option value="">
                   {availableBooks.length === 0
-                    ? 'No books currently available to borrow'
-                    : '-- Choose an available book --'}
+                    ? 'No books currently available'
+                    : 'Choose an available book'}
                 </option>
                 {books.map((item) => {
                   const available = Number(item.available_quantity ?? 0);
@@ -214,20 +213,20 @@ export default function BorrowBook() {
                 })}
               </select>
               {selectedBook && (
-                <span className="field-hint">
+                <span className="field-hint tabular">
                   {selectedBook.available_quantity} of {selectedBook.total_quantity} copies
-                  currently available.
+                  available
                 </span>
               )}
             </div>
 
             <div className="form-grid">
               <div className="form-group">
-                <label htmlFor="checkout-date">Checkout Date *</label>
+                <label htmlFor="checkout-date">Checkout date *</label>
                 <input
                   id="checkout-date"
                   type="date"
-                  className="form-input"
+                  className="form-input mono"
                   value={checkoutDate}
                   onChange={(e) => handleCheckoutDateChange(e.target.value)}
                   disabled={submitting}
@@ -236,11 +235,11 @@ export default function BorrowBook() {
               </div>
 
               <div className="form-group">
-                <label htmlFor="due-date">Due Date *</label>
+                <label htmlFor="due-date">Due date *</label>
                 <input
                   id="due-date"
                   type="date"
-                  className="form-input"
+                  className="form-input mono"
                   min={checkoutDate}
                   value={dueDate}
                   onChange={(e) => setDueDate(e.target.value)}
@@ -256,10 +255,10 @@ export default function BorrowBook() {
                 className="btn btn-primary"
                 disabled={submitting || availableBooks.length === 0}
               >
-                {submitting ? 'Recording Checkout...' : 'Confirm Checkout'}
+                {submitting ? 'Recording checkout…' : 'Confirm checkout'}
               </button>
               <Link to="/books" className="btn btn-secondary">
-                View Books
+                View books
               </Link>
             </div>
           </form>

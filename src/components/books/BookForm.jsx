@@ -5,7 +5,7 @@ import { BOOK_CATEGORIES } from '../../services/books';
 export default function BookForm({
   initialValues = {},
   borrowedCount = 0,
-  submitLabel = 'Save Book',
+  submitLabel = 'Save book',
   onSubmit,
 }) {
   const [title, setTitle] = useState(initialValues.title || '');
@@ -72,7 +72,7 @@ export default function BookForm({
             className="form-input"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="e.g., Introduction to Biology"
+            placeholder="Introduction to Biology"
             disabled={submitting}
             required
           />
@@ -86,7 +86,7 @@ export default function BookForm({
             className="form-input"
             value={author}
             onChange={(e) => setAuthor(e.target.value)}
-            placeholder="e.g., Jane Doe"
+            placeholder="Jane Doe"
             disabled={submitting}
             required
           />
@@ -110,26 +110,26 @@ export default function BookForm({
         </div>
 
         <div className="form-group">
-          <label htmlFor="book-isbn">ISBN (Optional)</label>
+          <label htmlFor="book-isbn">ISBN (optional)</label>
           <input
             id="book-isbn"
             type="text"
-            className="form-input"
+            className="form-input mono"
             value={isbn}
             onChange={(e) => setIsbn(e.target.value)}
-            placeholder="e.g., 978-0-13-110362-7"
+            placeholder="978-0-13-110362-7"
             disabled={submitting}
           />
         </div>
 
         <div className="form-group">
-          <label htmlFor="book-quantity">Total Physical Copies *</label>
+          <label htmlFor="book-quantity">Total physical copies *</label>
           <input
             id="book-quantity"
             type="number"
             min={borrowedCount}
             step="1"
-            className="form-input"
+            className="form-input tabular"
             value={totalQuantity}
             onChange={(e) => setTotalQuantity(e.target.value)}
             disabled={submitting}
@@ -137,28 +137,28 @@ export default function BookForm({
           />
           {borrowedCount > 0 && (
             <span className="field-hint">
-              {borrowedCount} {borrowedCount === 1 ? 'copy is' : 'copies are'} currently borrowed.
+              {borrowedCount} {borrowedCount === 1 ? 'copy is' : 'copies are'} currently borrowed
             </span>
           )}
         </div>
       </div>
 
       <div className="form-group">
-        <label htmlFor="book-description">Description (Optional)</label>
+        <label htmlFor="book-description">Description (optional)</label>
         <textarea
           id="book-description"
           rows={3}
           className="form-input"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          placeholder="Short summary or edition notes..."
+          placeholder="Short summary or edition notes"
           disabled={submitting}
         />
       </div>
 
       <div className="form-actions">
         <button type="submit" className="btn btn-primary" disabled={submitting}>
-          {submitting ? 'Saving...' : submitLabel}
+          {submitting ? 'Saving…' : submitLabel}
         </button>
         <Link to="/books" className="btn btn-secondary">
           Cancel

@@ -1,13 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  AlertTriangle,
-  ArrowLeftRight,
-  BookCheck,
-  BookOpen,
-  BookPlus,
-  Library,
-} from 'lucide-react';
+import { BookPlus } from 'lucide-react';
 import { listBooks } from '../services/books';
 import {
   getTodayDateInput,
@@ -77,41 +70,36 @@ export default function Dashboard() {
 
   const statCards = [
     {
-      label: 'Book Titles',
+      label: 'Book titles',
       value: stats.totalTitles,
-      hint: 'Active titles in catalog',
-      icon: Library,
-      tone: 'tone-primary',
+      hint: 'Active catalog titles',
+      alert: false,
     },
     {
-      label: 'Total Physical Copies',
+      label: 'Physical copies',
       value: stats.totalCopies,
-      hint: 'All copies of active titles',
-      icon: BookOpen,
-      tone: 'tone-neutral',
+      hint: 'Total active stock',
+      alert: false,
     },
     {
-      label: 'Available Copies',
+      label: 'Available copies',
       value: stats.availableCopies,
-      hint: 'Ready to be borrowed',
-      icon: BookCheck,
-      tone: 'tone-success',
+      hint: 'On shelf for checkout',
+      alert: false,
     },
     {
-      label: 'Currently Borrowed',
+      label: 'Borrowed copies',
       value: stats.borrowedCopies,
       hint: `${stats.activeLoanCount} active ${
-        stats.activeLoanCount === 1 ? 'transaction' : 'transactions'
+        stats.activeLoanCount === 1 ? 'loan' : 'loans'
       }`,
-      icon: ArrowLeftRight,
-      tone: 'tone-info',
+      alert: false,
     },
     {
-      label: 'Overdue Transactions',
+      label: 'Overdue loans',
       value: stats.overdueLoanCount,
-      hint: 'Active loans past due date',
-      icon: AlertTriangle,
-      tone: stats.overdueLoanCount > 0 ? 'tone-danger' : 'tone-neutral',
+      hint: 'Past due date',
+      alert: stats.overdueLoanCount > 0,
     },
   ];
 
@@ -120,37 +108,32 @@ export default function Dashboard() {
       <div className="page-header page-header-row">
         <div>
           <h1>Dashboard</h1>
-          <p>Live overview of library inventory, active loans, and overdue records.</p>
+          <p>Catalog inventory, active checkouts, and overdue loans</p>
         </div>
         <div className="form-actions">
           <Link to="/borrow" className="btn btn-primary">
-            <BookPlus size={18} />
-            <span>Borrow a Book</span>
+            <BookPlus size={16} strokeWidth={1.5} />
+            <span>Borrow a book</span>
           </Link>
         </div>
       </div>
 
       {error && (
-        <div className="alert-error" role="alert" style={{ marginBottom: '1rem' }}>
+        <div className="alert-error" role="alert" style={{ marginBottom: '16px' }}>
           {error}
         </div>
       )}
 
       {loading ? (
         <div className="card">
-          <p>Loading library statistics...</p>
+          <p>Loading library statistics…</p>
         </div>
       ) : (
         <>
           <section className="stats-grid" aria-label="Library statistics">
-            {statCards.map(({ label, value, hint, icon: Icon, tone }) => (
-              <div key={label} className={`card stat-card ${tone}`}>
-                <div className="stat-top">
-                  <span className="stat-label">{label}</span>
-                  <span className="stat-icon">
-                    <Icon size={18} />
-                  </span>
-                </div>
+            {statCards.map(({ label, value, hint, alert }) => (
+              <div key={label} className={`card stat-card ${alert ? 'stat-alert' : ''}`}>
+                <span className="stat-label">{label}</span>
                 <div className="stat-value">{value}</div>
                 <div className="stat-hint">{hint}</div>
               </div>
@@ -160,7 +143,7 @@ export default function Dashboard() {
           <section className="dashboard-sections">
             <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
               <div className="section-header">
-                <h2>Recent Transactions</h2>
+                <h2>Recent transactions</h2>
                 <Link to="/transactions" className="section-link">
                   View all
                 </Link>
@@ -177,7 +160,7 @@ export default function Dashboard() {
                       <tr>
                         <th>Borrower</th>
                         <th>Book</th>
-                        <th>Due Date</th>
+                        <th>Due date</th>
                         <th>Status</th>
                       </tr>
                     </thead>
@@ -191,15 +174,15 @@ export default function Dashboard() {
                             <td>
                               <div className="cell-title">{loan.borrower_name}</div>
                               {loan.student_number && (
-                                <div className="cell-subtitle">
-                                  ID: {loan.student_number}
+                                <div className="cell-subtitle mono">
+                                  {loan.student_number}
                                 </div>
                               )}
                             </td>
                             <td>
                               <div className="cell-title">{loan.book_title}</div>
                             </td>
-                            <td>{loan.due_at || '—'}</td>
+                            <td className="mono">{loan.due_at || '—'}</td>
                             <td>
                               {isReturned ? (
                                 <span className="pill pill-success">Returned</span>
@@ -220,7 +203,7 @@ export default function Dashboard() {
 
             <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
               <div className="section-header">
-                <h2>Overdue Records</h2>
+                <h2>Overdue records</h2>
                 <Link to="/transactions" className="section-link">
                   Manage
                 </Link>
@@ -237,7 +220,7 @@ export default function Dashboard() {
                       <tr>
                         <th>Borrower</th>
                         <th>Book</th>
-                        <th>Due Date</th>
+                        <th>Due date</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -246,14 +229,14 @@ export default function Dashboard() {
                           <td>
                             <div className="cell-title">{loan.borrower_name}</div>
                             {loan.student_number && (
-                              <div className="cell-subtitle">
-                                ID: {loan.student_number}
+                              <div className="cell-subtitle mono">
+                                {loan.student_number}
                               </div>
                             )}
                           </td>
                           <td>{loan.book_title}</td>
                           <td>
-                            <span className="pill pill-danger">{loan.due_at}</span>
+                            <span className="pill pill-danger mono">{loan.due_at}</span>
                           </td>
                         </tr>
                       ))}

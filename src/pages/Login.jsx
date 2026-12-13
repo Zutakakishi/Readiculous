@@ -42,13 +42,15 @@ export default function Login() {
   return (
     <div className="auth-shell">
       <div className="card auth-card">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem' }}>
-          <span className="brand-icon">
-            <BookOpen size={20} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
+          <span className="brand-mark">
+            <BookOpen size={16} strokeWidth={1.5} />
           </span>
           <div>
-            <h1 style={{ margin: 0, fontSize: '1.25rem' }}>Librarian Login</h1>
-            <p style={{ margin: 0, fontSize: '0.85rem' }}>School Library Management System</p>
+            <h1 style={{ margin: 0, fontSize: '20px', fontWeight: 500 }}>Librarian sign in</h1>
+            <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-muted)' }}>
+              School Library Management System
+            </p>
           </div>
         </div>
 
@@ -82,7 +84,7 @@ export default function Login() {
               className="form-input"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter your password"
+              placeholder="Enter password"
               autoComplete="current-password"
               disabled={submitting}
               required
@@ -92,10 +94,10 @@ export default function Login() {
           <button
             type="submit"
             className="btn btn-primary"
-            style={{ width: '100%', marginTop: '0.25rem' }}
+            style={{ width: '100%', marginTop: '4px' }}
             disabled={submitting}
           >
-            {submitting ? 'Signing in...' : 'Sign In'}
+            {submitting ? 'Signing in…' : 'Sign in'}
           </button>
         </form>
       </div>

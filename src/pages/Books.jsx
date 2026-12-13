@@ -95,47 +95,47 @@ export default function Books() {
       <div className="page-header page-header-row">
         <div>
           <h1>Books</h1>
-          <p>Manage the school library catalog, categories, and copy counts.</p>
+          <p>Library catalog, categories, and physical copy counts</p>
         </div>
         <Link to="/books/new" className="btn btn-primary">
-          <Plus size={18} />
-          <span>Add Book</span>
+          <Plus size={16} strokeWidth={1.5} />
+          <span>Add book</span>
         </Link>
       </div>
 
       {error && (
-        <div className="alert-error" role="alert" style={{ marginBottom: '1rem' }}>
+        <div className="alert-error" role="alert" style={{ marginBottom: '16px' }}>
           {error}
         </div>
       )}
 
       {actionMessage && (
-        <div className="alert-success" role="status" style={{ marginBottom: '1rem' }}>
+        <div className="alert-success" role="status" style={{ marginBottom: '16px' }}>
           {actionMessage}
         </div>
       )}
 
-      <div className="card" style={{ marginBottom: '1rem' }}>
+      <div className="card" style={{ marginBottom: '16px', padding: '16px' }}>
         <div className="filter-bar">
           <div className="search-field">
-            <Search size={16} className="search-icon" />
+            <Search size={16} strokeWidth={1.5} className="search-icon" />
             <input
               type="search"
               className="form-input search-input"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by title or author..."
+              placeholder="Search title or author"
               aria-label="Search books by title or author"
             />
           </div>
 
           <select
-            className="form-input filter-select"
+            className="form-input"
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
             aria-label="Filter by category"
           >
-            <option value="all">All Categories</option>
+            <option value="all">All categories</option>
             {BOOK_CATEGORIES.map((cat) => (
               <option key={cat} value={cat}>
                 {cat}
@@ -144,36 +144,36 @@ export default function Books() {
           </select>
 
           <select
-            className="form-input filter-select"
+            className="form-input"
             value={availabilityFilter}
             onChange={(e) => setAvailabilityFilter(e.target.value)}
             aria-label="Filter by availability"
           >
-            <option value="all">All Availability</option>
-            <option value="available">Available Now</option>
-            <option value="unavailable">Out of Stock (0 available)</option>
+            <option value="all">All availability</option>
+            <option value="available">Available now</option>
+            <option value="unavailable">Out of stock</option>
           </select>
 
           <select
-            className="form-input filter-select"
+            className="form-input"
             value={archiveFilter}
             onChange={(e) => setArchiveFilter(e.target.value)}
             aria-label="Filter by archive status"
           >
-            <option value="active">Active Books</option>
-            <option value="archived">Archived Books</option>
-            <option value="all">All Records</option>
+            <option value="active">Active books</option>
+            <option value="archived">Archived books</option>
+            <option value="all">All records</option>
           </select>
         </div>
       </div>
 
       <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
         {loading ? (
-          <div className="empty-state">Loading books...</div>
+          <div className="empty-state">Loading books…</div>
         ) : filteredBooks.length === 0 ? (
           <div className="empty-state">
             {books.length === 0
-              ? 'No books in the library yet. Click "Add Book" to create your first record.'
+              ? 'No books in the catalog yet. Select "Add book" to create your first record.'
               : 'No books match your current search or filters.'}
           </div>
         ) : (
@@ -181,9 +181,9 @@ export default function Books() {
             <table className="data-table">
               <thead>
                 <tr>
-                  <th>Title & Author</th>
+                  <th>Title &amp; author</th>
                   <th>Category</th>
-                  <th>Copies (Avail / Total)</th>
+                  <th style={{ textAlign: 'right' }}>Available / total</th>
                   <th>Status</th>
                   <th style={{ textAlign: 'right' }}>Actions</th>
                 </tr>
@@ -200,16 +200,20 @@ export default function Books() {
                         <div className="cell-title">{book.title}</div>
                         <div className="cell-subtitle">
                           {book.author}
-                          {book.isbn ? ` • ISBN: ${book.isbn}` : ''}
+                          {book.isbn ? (
+                            <span className="mono"> · {book.isbn}</span>
+                          ) : null}
                         </div>
                       </td>
                       <td>{book.category}</td>
-                      <td>
-                        <strong>{available}</strong> / {total}
+                      <td style={{ textAlign: 'right' }}>
+                        <span className="mono">
+                          {available} / {total}
+                        </span>
                         {borrowed > 0 && (
-                          <span className="cell-subtitle" style={{ display: 'block' }}>
+                          <div className="cell-subtitle tabular">
                             {borrowed} borrowed
-                          </span>
+                          </div>
                         )}
                       </td>
                       <td>
@@ -218,7 +222,7 @@ export default function Books() {
                         ) : available > 0 ? (
                           <span className="pill pill-success">Available</span>
                         ) : (
-                          <span className="pill pill-warning">All Borrowed</span>
+                          <span className="pill pill-warning">All borrowed</span>
                         )}
                       </td>
                       <td>
@@ -227,7 +231,7 @@ export default function Books() {
                             to={`/books/${book.id}/edit`}
                             className="btn btn-secondary btn-sm"
                           >
-                            <Pencil size={14} />
+                            <Pencil size={16} strokeWidth={1.5} />
                             <span>Edit</span>
                           </Link>
                           <button
@@ -237,12 +241,12 @@ export default function Books() {
                           >
                             {book.is_archived ? (
                               <>
-                                <ArchiveRestore size={14} />
+                                <ArchiveRestore size={16} strokeWidth={1.5} />
                                 <span>Restore</span>
                               </>
                             ) : (
                               <>
-                                <Archive size={14} />
+                                <Archive size={16} strokeWidth={1.5} />
                                 <span>Archive</span>
                               </>
                             )}
