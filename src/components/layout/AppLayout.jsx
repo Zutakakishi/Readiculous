@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import {
   BookOpen,
@@ -8,27 +7,21 @@ import {
   ArrowLeftRight,
   Settings,
   LogOut,
-  Menu,
-  X,
 } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
 
 const navItems = [
-  { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
-  { to: '/books', label: 'Books', icon: Library },
-  { to: '/borrow', label: 'Borrow a book', icon: BookPlus },
-  { to: '/transactions', label: 'Transactions', icon: ArrowLeftRight },
-  { to: '/settings', label: 'Settings', icon: Settings },
+  { to: '/', label: 'Dashboard', mobileLabel: 'Home', icon: LayoutDashboard, end: true },
+  { to: '/books', label: 'Books', mobileLabel: 'Books', icon: Library },
+  { to: '/borrow', label: 'Borrow a book', mobileLabel: 'Borrow', icon: BookPlus },
+  { to: '/transactions', label: 'Transactions', mobileLabel: 'Loans', icon: ArrowLeftRight },
+  { to: '/settings', label: 'Settings', mobileLabel: 'Settings', icon: Settings },
 ];
 
 export default function AppLayout() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const { user, logout } = useAuth();
 
-  const closeMenu = () => setMenuOpen(false);
-
   const handleLogout = async () => {
-    closeMenu();
     await logout();
   };
 
@@ -36,28 +29,33 @@ export default function AppLayout() {
     <div className="app-shell">
       <header className="mobile-header">
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <span className="brand-mark">
-            <BookOpen size={16} strokeWidth={1.5} />
-          </span>
-          <span className="brand-title">School Library</span>
+          <img
+            src="/favicon-32x32.png"
+            alt=""
+            width={24}
+            height={24}
+            style={{ borderRadius: '4px', display: 'block' }}
+          />
+          <span className="brand-title">Readiculous</span>
         </div>
         <button
           type="button"
-          className="menu-btn"
-          onClick={() => setMenuOpen((prev) => !prev)}
-          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          className="btn btn-secondary btn-sm"
+          onClick={handleLogout}
+          aria-label="Sign out"
         >
-          {menuOpen ? <X size={16} strokeWidth={1.5} /> : <Menu size={16} strokeWidth={1.5} />}
+          <LogOut size={16} strokeWidth={1.5} />
+          <span>Sign out</span>
         </button>
       </header>
 
-      <aside className={`sidebar ${menuOpen ? 'open' : ''}`}>
+      <aside className="sidebar">
         <div className="brand">
           <span className="brand-mark">
             <BookOpen size={16} strokeWidth={1.5} />
           </span>
           <div>
-            <div className="brand-title">School Library</div>
+            <div className="brand-title">Readiculous</div>
             <div className="brand-subtitle">Catalog &amp; circulation</div>
           </div>
         </div>
@@ -68,7 +66,6 @@ export default function AppLayout() {
               key={to}
               to={to}
               end={end}
-              onClick={closeMenu}
               className={({ isActive }) =>
                 `nav-link ${isActive ? 'active' : ''}`
               }
@@ -98,6 +95,22 @@ export default function AppLayout() {
           <Outlet />
         </div>
       </main>
+
+      <nav className="mobile-bottom-nav" aria-label="Mobile navigation">
+        {navItems.map(({ to, mobileLabel, icon: Icon, end }) => (
+          <NavLink
+            key={to}
+            to={to}
+            end={end}
+            className={({ isActive }) =>
+              `mobile-nav-item ${isActive ? 'active' : ''}`
+            }
+          >
+            <Icon size={16} strokeWidth={1.5} />
+            <span>{mobileLabel}</span>
+          </NavLink>
+        ))}
+      </nav>
     </div>
   );
 }
