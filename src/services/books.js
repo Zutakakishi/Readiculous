@@ -1,6 +1,7 @@
 import {
   addDoc,
   collection,
+  deleteDoc,
   doc,
   getDoc,
   getDocs,
@@ -128,4 +129,12 @@ export async function setBookArchived(bookId, isArchived) {
     is_archived: Boolean(isArchived),
     updated_at: serverTimestamp(),
   });
+}
+
+export async function deleteBook(bookId) {
+  if (!bookId) {
+    throw new Error('Invalid book record.');
+  }
+  const bookRef = doc(db, 'books', bookId);
+  await deleteDoc(bookRef);
 }

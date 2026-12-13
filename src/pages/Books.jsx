@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Archive, ArchiveRestore, Pencil, Plus, Search } from 'lucide-react';
+import { Archive, ArchiveRestore, Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import {
   BOOK_CATEGORIES,
+  deleteBook,
   listBooks,
   setBookArchived,
 } from '../services/books';
@@ -87,6 +88,23 @@ export default function Books() {
       );
     } catch (err) {
       setError(err?.message || `Unable to ${actionWord} book.`);
+    }
+  };
+
+  const handleDelete = async (book) => {
+    const confirmed = window.confirm(
+      `Permanently delete "${book.title}"? This cannot be undone.`
+    );
+    if (!confirmed) return;
+
+    setError('');
+    setActionMessage('');
+    try {
+      await deleteBook(book.id);
+      setBooks((prev) => prev.filter((item) => item.id !== book.id));
+      setActionMessage(`"${book.title}" was deleted.`);
+    } catch (err) {
+      setError(err?.message || 'Unable to delete book.');
     }
   };
 
@@ -250,6 +268,14 @@ export default function Books() {
                                 <span>Archive</span>
                               </>
                             )}
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-danger-outline btn-sm"
+                            onClick={() => handleDelete(book)}
+                          >
+                            <Trash2 size={16} strokeWidth={1.5} />
+                            <span>Delete</span>
                           </button>
                         </div>
                       </td>

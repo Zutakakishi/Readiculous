@@ -326,6 +326,17 @@ code,
   border-radius: var(--radius-sm);
 }
 
+.btn-danger-outline {
+  background: var(--surface);
+  color: var(--danger);
+  border-color: rgba(153, 27, 27, 0.25);
+}
+
+.btn-danger-outline:hover:not(:disabled) {
+  background: var(--danger-bg);
+  border-color: rgba(153, 27, 27, 0.4);
+}
+
 /* Forms & Alerts */
 .form-stack {
   display: flex;

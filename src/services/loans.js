@@ -161,3 +161,39 @@ export async function returnLoan(loanId) {
 
   return returnDate;
 }
+
+export async function deleteLoan(loanId) {
+  if (!loanId) {
+    throw new Error('Invalid loan record.');
+  }
+
+  const loanRef = doc(db, 'loans', loanId);
+
+  await runTransaction(db, async (transaction) => {
+    const loanSnap = await transaction.get(loanRef);
+    if (!loanSnap.exists()) {
+      throw new Error('Loan transaction not found.');
+    }
+
+    const loanData = loanSnap.data();
+
+    if (loanData.status === 'active' && loanData.book_id) {
+      const bookRef = doc(db, 'books', loanData.book_id);
+      const bookSnap = await transaction.get(bookRef);
+
+      if (bookSnap.exists()) {
+        const bookData = bookSnap.data();
+        const total = Number(bookData.total_quantity ?? 0);
+        const available = Number(bookData.available_quantity ?? 0);
+        const nextAvailable = Math.min(total, available + 1);
+
+        transaction.update(bookRef, {
+          available_quantity: nextAvailable,
+          updated_at: serverTimestamp(),
+        });
+      }
+    }
+
+    transaction.delete(loanRef);
+  });
+}

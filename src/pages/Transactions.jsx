@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, Plus, Search } from 'lucide-react';
+import { CheckCircle2, Plus, Search, Trash2 } from 'lucide-react';
 import {
+  deleteLoan,
   getTodayDateInput,
   isLoanOverdue,
   listLoans,
@@ -14,6 +15,7 @@ export default function Transactions() {
   const [error, setError] = useState('');
   const [actionMessage, setActionMessage] = useState('');
   const [returningId, setReturningId] = useState('');
+  const [deletingId, setDeletingId] = useState('');
 
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
@@ -91,6 +93,33 @@ export default function Transactions() {
       setError(err?.message || 'Unable to process return.');
     } finally {
       setReturningId('');
+    }
+  };
+
+  const handleDelete = async (loan) => {
+    if (deletingId) return;
+
+    const note =
+      loan.status === 'active'
+        ? ' This is an active loan, so deleting it will also restore 1 available copy.'
+        : '';
+    const confirmed = window.confirm(
+      `Permanently delete the loan record for ${loan.borrower_name} (${loan.book_title})?${note}`
+    );
+    if (!confirmed) return;
+
+    setError('');
+    setActionMessage('');
+    setDeletingId(loan.id);
+
+    try {
+      await deleteLoan(loan.id);
+      setLoans((prev) => prev.filter((item) => item.id !== loan.id));
+      setActionMessage(`Deleted loan record for ${loan.borrower_name}.`);
+    } catch (err) {
+      setError(err?.message || 'Unable to delete loan record.');
+    } finally {
+      setDeletingId('');
     }
   };
 
@@ -203,22 +232,33 @@ export default function Transactions() {
                           <span className="pill pill-info">Active</span>
                         )}
                       </td>
-                      <td style={{ textAlign: 'right' }}>
-                        {isReturned ? (
-                          <span className="cell-subtitle">Completed</span>
-                        ) : (
+                      <td>
+                        <div className="row-actions">
+                          {!isReturned && (
+                            <button
+                              type="button"
+                              className="btn btn-secondary btn-sm"
+                              onClick={() => handleReturn(loan)}
+                              disabled={returningId === loan.id || deletingId === loan.id}
+                            >
+                              <CheckCircle2 size={16} strokeWidth={1.5} />
+                              <span>
+                                {returningId === loan.id ? 'Returning…' : 'Mark returned'}
+                              </span>
+                            </button>
+                          )}
                           <button
                             type="button"
-                            className="btn btn-secondary btn-sm"
-                            onClick={() => handleReturn(loan)}
-                            disabled={returningId === loan.id}
+                            className="btn btn-danger-outline btn-sm"
+                            onClick={() => handleDelete(loan)}
+                            disabled={deletingId === loan.id || returningId === loan.id}
                           >
-                            <CheckCircle2 size={16} strokeWidth={1.5} />
+                            <Trash2 size={16} strokeWidth={1.5} />
                             <span>
-                              {returningId === loan.id ? 'Returning…' : 'Mark returned'}
+                              {deletingId === loan.id ? 'Deleting…' : 'Delete'}
                             </span>
                           </button>
-                        )}
+                        </div>
                       </td>
                     </tr>
                   );

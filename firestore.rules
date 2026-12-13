@@ -14,14 +14,14 @@ service cloud.firestore {
         && request.resource.data.total_quantity >= 0
         && request.resource.data.available_quantity >= 0
         && request.resource.data.available_quantity <= request.resource.data.total_quantity;
-      allow delete: if false;
+      allow delete: if isSignedIn();
     }
 
     match /loans/{loanId} {
       allow read: if isSignedIn();
       allow create, update: if isSignedIn()
         && request.resource.data.status in ['active', 'returned'];
-      allow delete: if false;
+      allow delete: if isSignedIn();
     }
 
     match /{document=**} {
