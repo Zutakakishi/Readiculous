@@ -1,0 +1,31 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    match /books/{bookId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn()
+        && request.resource.data.total_quantity is int
+        && request.resource.data.available_quantity is int
+        && request.resource.data.total_quantity >= 0
+        && request.resource.data.available_quantity >= 0
+        && request.resource.data.available_quantity <= request.resource.data.total_quantity;
+      allow delete: if false;
+    }
+
+    match /loans/{loanId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn()
+        && request.resource.data.status in ['active', 'returned'];
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
