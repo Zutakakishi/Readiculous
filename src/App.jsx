@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { firebaseConfigError } from './services/firebase';
 import AppLayout from './components/layout/AppLayout';
 import ProtectedRoute from './components/common/ProtectedRoute';
 import Login from './pages/Login';
@@ -11,6 +12,26 @@ import Transactions from './pages/Transactions';
 import Settings from './pages/Settings';
 
 export default function App() {
+  if (firebaseConfigError) {
+    return (
+      <div className="auth-shell">
+        <div className="card auth-card">
+          <h1 style={{ margin: '0 0 0.5rem', fontSize: '1.25rem' }}>
+            Firebase Configuration Missing
+          </h1>
+          <div className="alert-error" role="alert" style={{ marginBottom: '1rem' }}>
+            {firebaseConfigError}
+          </div>
+          <p>
+            If you are viewing this on Vercel, add these variables in{' '}
+            <strong>Project Settings → Environment Variables</strong> and then{' '}
+            <strong>Redeploy</strong>. Locally, check your <code>.env.local</code> file.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <BrowserRouter>
       <Routes>

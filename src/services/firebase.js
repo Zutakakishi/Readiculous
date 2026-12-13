@@ -11,17 +11,25 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
 
+const ENV_KEY_NAMES = {
+  apiKey: 'VITE_FIREBASE_API_KEY',
+  authDomain: 'VITE_FIREBASE_AUTH_DOMAIN',
+  projectId: 'VITE_FIREBASE_PROJECT_ID',
+  storageBucket: 'VITE_FIREBASE_STORAGE_BUCKET',
+  messagingSenderId: 'VITE_FIREBASE_MESSAGING_SENDER_ID',
+  appId: 'VITE_FIREBASE_APP_ID',
+};
+
 const missingKeys = Object.entries(firebaseConfig)
   .filter(([, value]) => !value || String(value).startsWith('your_'))
-  .map(([key]) => key);
+  .map(([key]) => ENV_KEY_NAMES[key]);
 
-if (missingKeys.length > 0) {
-  throw new Error(
-    `Missing Firebase environment configuration (${missingKeys.join(', ')}). Check your .env.local file.`
-  );
-}
+export const firebaseConfigError =
+  missingKeys.length > 0
+    ? `Missing Firebase environment variables: ${missingKeys.join(', ')}.`
+    : null;
 
-const app = initializeApp(firebaseConfig);
+const app = firebaseConfigError ? null : initializeApp(firebaseConfig);
 
-export const auth = getAuth(app);
-export const db = getFirestore(app);
+export const auth = app ? getAuth(app) : null;
+export const db = app ? getFirestore(app) : null;
