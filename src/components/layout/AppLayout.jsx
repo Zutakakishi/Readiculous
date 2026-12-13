@@ -1,6 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import {
-  BookOpen,
   LayoutDashboard,
   Library,
   BookPlus,
@@ -51,9 +50,13 @@ export default function AppLayout() {
 
       <aside className="sidebar">
         <div className="brand">
-          <span className="brand-mark">
-            <BookOpen size={16} strokeWidth={1.5} />
-          </span>
+          <img
+            src="/icon-192.png"
+            alt="Readiculous logo"
+            width={28}
+            height={28}
+            style={{ borderRadius: '6px', display: 'block', objectFit: 'cover', flexShrink: 0 }}
+          />
           <div>
             <div className="brand-title">Readiculous</div>
             <div className="brand-subtitle">Catalog &amp; circulation</div>

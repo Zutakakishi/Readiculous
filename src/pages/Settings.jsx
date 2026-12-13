@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BookPlus, LogOut } from 'lucide-react';
+import { BookPlus, LogOut, Moon, Sun } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
+import { useTheme } from '../hooks/useTheme';
 import { createBook, listBooks } from '../services/books';
 import { SAMPLE_BOOKS } from '../data/sampleBooks';
 
 export default function Settings() {
   const { user, logout } = useAuth();
+  const { theme, setTheme } = useTheme();
   const [signingOut, setSigningOut] = useState(false);
   const [error, setError] = useState('');
 
@@ -94,6 +96,33 @@ export default function Settings() {
             <LogOut size={16} strokeWidth={1.5} />
             <span>{signingOut ? 'Signing out…' : 'Sign out'}</span>
           </button>
+        </div>
+
+        <div className="card">
+          <h2>Appearance</h2>
+          <p style={{ marginBottom: '16px' }}>
+            Choose light or dark mode for the library interface.
+          </p>
+          <div className="form-actions">
+            <button
+              type="button"
+              className={`btn ${theme === 'light' ? 'btn-primary' : 'btn-secondary'}`}
+              onClick={() => setTheme('light')}
+              aria-pressed={theme === 'light'}
+            >
+              <Sun size={16} strokeWidth={1.5} />
+              <span>Light mode</span>
+            </button>
+            <button
+              type="button"
+              className={`btn ${theme === 'dark' ? 'btn-primary' : 'btn-secondary'}`}
+              onClick={() => setTheme('dark')}
+              aria-pressed={theme === 'dark'}
+            >
+              <Moon size={16} strokeWidth={1.5} />
+              <span>Dark mode</span>
+            </button>
+          </div>
         </div>
 
         <div className="card">

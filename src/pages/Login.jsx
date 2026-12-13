@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { BookOpen } from 'lucide-react';
 import { getAuthErrorMessage, useAuth } from '../hooks/useAuth';
 
 export default function Login() {
@@ -43,13 +42,17 @@ export default function Login() {
     <div className="auth-shell">
       <div className="card auth-card">
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
-          <span className="brand-mark">
-            <BookOpen size={16} strokeWidth={1.5} />
-          </span>
+          <img
+            src="/icon-192.png"
+            alt="Readiculous logo"
+            width={32}
+            height={32}
+            style={{ borderRadius: '6px', display: 'block', objectFit: 'cover', flexShrink: 0 }}
+          />
           <div>
             <h1 style={{ margin: 0, fontSize: '20px', fontWeight: 500 }}>Librarian sign in</h1>
             <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-muted)' }}>
-              School Library Management System
+              Readiculous
             </p>
           </div>
         </div>

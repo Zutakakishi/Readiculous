@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Search } from 'lucide-react';
 import { listBooks } from '../services/books';
 import {
   addDaysToDateInput,
@@ -16,6 +17,7 @@ export default function BorrowBook() {
 
   const [borrowerName, setBorrowerName] = useState('');
   const [studentNumber, setStudentNumber] = useState('');
+  const [bookSearch, setBookSearch] = useState('');
   const [bookId, setBookId] = useState('');
   const [checkoutDate, setCheckoutDate] = useState(today);
   const [dueDate, setDueDate] = useState(addDaysToDateInput(today, 7));
@@ -50,6 +52,16 @@ export default function BorrowBook() {
     () => books.filter((item) => Number(item.available_quantity ?? 0) > 0),
     [books]
   );
+
+  const filteredBooks = useMemo(() => {
+    const query = bookSearch.trim().toLowerCase();
+    if (!query) return books;
+    return books.filter((item) => {
+      const titleMatch = (item.title || '').toLowerCase().includes(query);
+      const authorMatch = (item.author || '').toLowerCase().includes(query);
+      return titleMatch || authorMatch || item.id === bookId;
+    });
+  }, [books, bookSearch, bookId]);
 
   const selectedBook = useMemo(
     () => books.find((item) => item.id === bookId) || null,
@@ -104,6 +116,7 @@ export default function BorrowBook() {
       setBooks(refreshed.filter((item) => !item.is_archived));
       setBorrowerName('');
       setStudentNumber('');
+      setBookSearch('');
       setBookId('');
     } catch (err) {
       setSubmitError(err?.message || 'Unable to record checkout.');
@@ -184,21 +197,36 @@ export default function BorrowBook() {
             </div>
 
             <div className="form-group">
-              <label htmlFor="book-select">Select book *</label>
+              <label htmlFor="book-search">Select book *</label>
+              <div className="search-field" style={{ marginBottom: '8px' }}>
+                <Search size={16} strokeWidth={1.5} className="search-icon" />
+                <input
+                  id="book-search"
+                  type="search"
+                  className="form-input search-input"
+                  value={bookSearch}
+                  onChange={(e) => setBookSearch(e.target.value)}
+                  placeholder="Search book by title or author"
+                  disabled={submitting}
+                />
+              </div>
               <select
                 id="book-select"
                 className="form-input"
                 value={bookId}
                 onChange={(e) => setBookId(e.target.value)}
                 disabled={submitting}
+                aria-label="Select book"
                 required
               >
                 <option value="">
                   {availableBooks.length === 0
                     ? 'No books currently available'
-                    : 'Choose an available book'}
+                    : filteredBooks.length === 0
+                      ? 'No matching books found'
+                      : `Choose an available book (${filteredBooks.length} shown)`}
                 </option>
-                {books.map((item) => {
+                {filteredBooks.map((item) => {
                   const available = Number(item.available_quantity ?? 0);
                   const total = Number(item.total_quantity ?? 0);
                   return (
